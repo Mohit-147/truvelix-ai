@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6F4E37">
+  <meta name="description" content="Truvelix AI helps investigate news claims and explore available evidence.">
+  <title>Truvelix AI — Look Beyond the Headline</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Truvelix AI home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="5" y="4" width="23" height="29" rx="4"></rect><path d="M11 12h11M11 17h8M11 22h7"></path><circle cx="27" cy="26" r="7"></circle><path d="m32 31 4 4"></path></svg></span>
+      <span>Truvelix <small>AI</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="nav" id="nav">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#analyze" class="nav-link">Analyse News</a>
+      <a href="#how" class="nav-link">How It Works</a>
+      <a href="#history" class="nav-link">History</a>
+      <button class="button button-primary nav-cta" data-go-analyze>Analyse News</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> EVIDENCE-FIRST NEWS ANALYSIS</span>
+        <h1>Look beyond<br>the <em>headline.</em></h1>
+        <p class="hero-description">Investigate news claims, explore available evidence, and understand potentially misleading information with AI-assisted analysis.</p>
+        <div class="hero-actions">
+          <button class="button button-primary button-large" data-go-analyze>Analyse a News Story <span aria-hidden="true">↗</span></button>
+          <a class="button button-secondary button-large" href="#how">How it works</a>
+        </div>
+        <p class="trust-note"><span aria-hidden="true">✳</span> Evidence first. Clear explanations. No blind verdicts.</p>
+      </div>
+      <div class="preview-wrap" aria-label="Example report preview">
+        <div class="preview-card">
+          <div class="preview-top"><span class="mini-icon">T</span><span>TRUVELIX REPORT</span><span class="sample-tag">SAMPLE</span></div>
+          <div class="preview-rule"></div>
+          <p class="small-label">CLAIM UNDER REVIEW</p>
+          <h3>“A claim circulating online needs a closer look.”</h3>
+          <div class="preview-status"><span class="status-symbol">?</span><div><strong>Evidence review needed</strong><small>Example only — not a real fact-check</small></div></div>
+          <div class="preview-line long"></div><div class="preview-line medium"></div><div class="preview-line short"></div>
+          <div class="preview-source"><span class="source-icon">↗</span><div><strong>Source references</strong><small>Open original sources to review evidence</small></div></div>
+        </div>
+        <div class="floating-note"><span class="floating-symbol">⌕</span><span><strong>Question the claim.</strong><small>Follow the evidence.</small></span></div>
+      </div>
+    </section>
+
+    <section class="analysis-section section-wrap" id="analyze">
+      <div class="section-heading">
+        <span class="eyebrow">YOUR INVESTIGATION STARTS HERE</span>
+        <h2>Investigate a news story</h2>
+        <p>Paste a claim or article text. URL fetching is currently disabled for safety; paste the article text to analyse it.</p>
+      </div>
+      <div class="workspace">
+        <div class="input-panel">
+          <div class="tabs" role="tablist" aria-label="Input type">
+            <button class="tab active" id="textTab" role="tab" aria-selected="true" aria-controls="textMode">▤ <span>Paste text</span></button>
+            <button class="tab" id="urlTab" type="button" disabled title="URL fetching is not enabled. Paste the article text instead.">↗ <span>URL analysis unavailable</span></button>
+          </div>
+          <form id="analysisForm">
+            <div id="textMode" class="input-mode">
+              <label for="newsText">News content or claim</label>
+              <textarea id="newsText" maxlength="12000" placeholder="Paste a news headline, claim, or article text here…" rows="8"></textarea>
+              <div class="input-meta"><span>Do not include private or sensitive information.</span><span id="charCount">0 / 12,000</span></div>
+              <button type="button" class="text-button" id="clearText">Clear text</button>
+            </div>
+            <details class="options">
+              <summary>Analysis options <span>＋</span></summary>
+              <div class="option-row">
+                <label for="depth">Analysis depth</label>
+                <select id="depth"><option value="quick">Quick overview</option><option value="detailed">Detailed investigation</option></select>
+              </div>
+              <label class="check-row"><input type="checkbox" id="relatedNews" checked> Search for related news (if configured)</label>
+            </details>
+            <button class="button button-primary submit-button" id="submitButton" type="submit">Analyse Content <span aria-hidden="true">→</span></button>
+            <p class="privacy-note">AI-assisted analysis can be incorrect or incomplete. Review the evidence and original sources before making important decisions.</p>
+            <p id="formError" class="form-error" role="alert" hidden></p>
+          </form>
+        </div>
+        <aside class="side-note">
+          <div class="side-note-icon">✳</div>
+          <h3>How we approach a claim</h3>
+          <ul>
+            <li><span>01</span> Identify the factual claims</li>
+            <li><span>02</span> Look for existing fact-checks</li>
+            <li><span>03</span> Gather related evidence when available</li>
+            <li><span>04</span> Explain what is known—and what isn’t</li>
+          </ul>
+          <div class="side-note-footer">A missing fact-check does not mean a claim is false.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="results-section section-wrap hidden" id="results" aria-live="polite">
+      <div class="results-header">
+        <div><span class="eyebrow">INVESTIGATION REPORT</span><h2>Your analysis</h2><p id="resultMeta" class="muted"></p></div>
+        <div class="result-actions"><button class="button button-secondary" id="copyReport">Copy report</button><button class="button button-primary" data-go-analyze>New analysis</button></div>
+      </div>
+      <div id="loadingPanel" class="loading-card hidden">
+        <div class="loader"></div><h3>Reviewing the available evidence</h3><p id="loadingMessage">Preparing your investigation…</p>
+        <div class="loading-steps"><span>Read content</span><span>Find fact-checks</span><span>Prepare report</span></div>
+      </div>
+      <div id="reportContent" class="report-content hidden">
+        <div class="overview-card">
+          <div class="overview-top"><span class="small-label">OVERALL EVIDENCE ASSESSMENT</span><span id="demoFlag" class="sample-tag hidden">DEMO MODE</span></div>
+          <h3 id="assessmentTitle">Insufficient evidence</h3>
+          <p id="assessmentSummary"></p>
+          <p class="disclaimer-inline">This is an evidence summary, not a guarantee of truth. Assessments depend on the sources available at the time of analysis.</p>
+        </div>
+        <div class="report-grid">
+          <div class="report-main">
+            <section class="report-block"><div class="block-heading"><h3>Key claims examined</h3><span id="claimCount" class="count-pill">0 claims</span></div><div id="claimsList" class="claims-list"></div></section>
+            <section class="report-block"><div class="block-heading"><h3>Sources and evidence</h3><span id="sourceCount" class="count-pill">0 sources</span></div><div id="sourcesList" class="sources-list"></div></section>
+          </div>
+          <aside class="report-aside">
+            <section class="explanation-card"><span class="eyebrow">WHY THIS ASSESSMENT?</span><h3>What the evidence tells us</h3><p id="explanationText"></p></section>
+            <section class="context-card"><h3>Limitations to keep in mind</h3><ul id="limitationsList"></ul></section>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section section-wrap" id="how">
+      <div class="section-heading centered"><span class="eyebrow">A CLEARER WAY TO INVESTIGATE</span><h2>How it works</h2><p>Four straightforward steps from a claim to an evidence-led overview.</p></div>
+      <div class="steps-grid">
+        <article class="step-card"><span class="step-number">01</span><div class="step-icon">▤</div><h3>Submit a story</h3><p>Paste a headline, claim, or article text.</p></article>
+        <article class="step-card"><span class="step-number">02</span><div class="step-icon">⌕</div><h3>Find relevant checks</h3><p>Search existing fact-checks and related reporting when services are available.</p></article>
+        <article class="step-card"><span class="step-number">03</span><div class="step-icon">≋</div><h3>Review the evidence</h3><p>Explore source references, disagreements, and missing context.</p></article>
+        <article class="step-card"><span class="step-number">04</span><div class="step-icon">↗</div><h3>Make an informed call</h3><p>Read the explanation and follow the original links before sharing.</p></article>
+      </div>
+    </section>
+
+    <section class="history-section section-wrap" id="history">
+      <div class="history-header"><div><span class="eyebrow">YOUR RECENT WORK</span><h2>Investigation history</h2><p>Recent analyses are stored in this browser on this device.</p></div><button class="button button-secondary" id="clearHistory">Clear history</button></div>
+      <div id="historyList" class="history-list"></div>
+      <div id="historyEmpty" class="empty-state"><div class="empty-icon">↻</div><h3>No investigations yet</h3><p>Analyse your first news story and your recent reports will appear here.</p><button class="button button-primary" data-go-analyze>Start an analysis</button></div>
+    </section>
+
+    <section class="about-strip section-wrap">
+      <div><span class="eyebrow">BUILT ON TRANSPARENCY</span><h2>Evidence over assumptions.</h2><p>Truvelix AI is designed to support critical thinking—not replace it. AI can make mistakes, sources can disagree, and new information can change an assessment.</p></div>
+      <a class="button button-secondary" href="#how">Learn our approach ↗</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main"><a class="brand brand-footer" href="#home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="5" y="4" width="23" height="29" rx="4"></rect><path d="M11 12h11M11 17h8M11 22h7"></path><circle cx="27" cy="26" r="7"></circle><path d="m32 31 4 4"></path></svg></span><span>Truvelix <small>AI</small></span></a><p>Investigate claims. Explore evidence. Think critically.</p></div>
+    <div class="footer-bottom"><span>© <span id="year"></span> Truvelix AI · Capstone prototype</span><span>AI-assisted analysis may be incomplete or incorrect.</span></div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
